@@ -43,20 +43,17 @@ cd Tmdb_Movie_Overviews
 flutter pub get
 ```
 
-### Add your TMDB credentials
+### Run with your TMDB credentials
 
-In `lib/MyMovieHome.dart`, replace the values with your own:
-
-```dart
-final api_key = 'YOUR_TMDB_API_KEY';
-final access_token = 'YOUR_TMDB_READ_ACCESS_TOKEN';
-```
-
-### Run
+The credentials are passed at build time, so they're never stored in the code:
 
 ```bash
-flutter run
+flutter run \
+  --dart-define=TMDB_API_KEY=your_api_key \
+  --dart-define=TMDB_ACCESS_TOKEN=your_read_access_token
 ```
+
+Use the same `--dart-define` flags with `flutter build apk` for a release build.
 
 ## Credits
 

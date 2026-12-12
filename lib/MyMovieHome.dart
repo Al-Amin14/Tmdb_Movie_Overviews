@@ -13,9 +13,10 @@ class _MyMovieHomeState extends State<MyMovieHome> {
   var trending_movie = [];
   var popular_movies = [];
   var height_rated = [];
-  final api_key = '***REMOVED***';
-  final access_token =
-      '***REMOVED***';
+  // Pass your TMDB credentials at build/run time:
+  //   flutter run --dart-define=TMDB_API_KEY=... --dart-define=TMDB_ACCESS_TOKEN=...
+  final api_key = const String.fromEnvironment('TMDB_API_KEY');
+  final access_token = const String.fromEnvironment('TMDB_ACCESS_TOKEN');
 
   @override
   void initState() {
